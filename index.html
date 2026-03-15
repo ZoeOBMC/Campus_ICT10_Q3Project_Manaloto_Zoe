@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up - Intramurals SY 2025-2026</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+  <style>
+    body {
+        background: linear-gradient(135deg, #e3f2fd 0%, #90caf9 100%);
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .container {
+        background-color: white;
+        max-width: 400px;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 70, 150, 0.15);
+        margin-top: 60px;
+        text-align: center;
+    }
+    h2 {
+        color: #0d47a1;
+        font-weight: 700;
+        margin-bottom: 20px;
+        font-size: 1.8rem;
+    }
+    input {
+        background-color: #f1f8ff;
+        border: 2px solid #e1f5fe;
+        padding: 10px;
+        border-radius: 10px;
+        outline: none;
+        transition: all 0.3s ease;
+        color: #0d47a1;
+        width: 100%;
+        margin-bottom: 15px;
+    }
+    input:focus {
+        background-color: white;
+        border-color: #42a5f5;
+        box-shadow: 0 0 10px rgba(66, 165, 245, 0.2);
+    }
+    button {
+        background: linear-gradient(to right, #1565c0, #42a5f5);
+        border: none;
+        padding: 12px;
+        color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        font-size: 1rem;
+        width: 100%;
+    }
+    .message {
+        margin-top: 15px;
+        font-weight: 600;
+    }
+    .navbar {
+        background: linear-gradient(to right, #1565c0, #42a5f5);
+    }
+    .navbar-brand {
+        color: white !important;
+        font-weight: 600;
+    }
+    .nav-link {
+        color: white !important;
+        font-weight: 600;
+    }
+    .nav-link:hover {
+        text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <span class="navbar-brand">Intramurals SY 2025-2026</span>
+      <div class="collapse navbar-collapse justify-content-end">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Sign Up</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="team.html">Team Checker</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sign Up Form -->
+  <div class="container">
+    <h2>Create Account</h2>
+    <form onsubmit="signup(event)">
+      <input type="text" id="name" placeholder="Enter Name" required><br>
+      <input type="password" id="password" placeholder="Enter Password" required><br>
+      <button type="submit">Sign Up</button>
+    </form>
+    <div id="result" class="message"></div>
+  </div>
+
+  <script>
+    function signup(event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value;
+      const password = document.getElementById("password").value;
+      const result = document.getElementById("result");
+
+      if (password.length < 8) {
+        result.style.color = "red";
+        result.textContent = "Password must be at least 8 characters long.";
+      } else {
+        result.style.color = "green";
+        result.textContent = "Account created. You may now log in using your credentials.";
+      }
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>School Registration - Intramurals SY 2025-2026</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+  <style>
+    body {
+        background: linear-gradient(135deg, #e3f2fd 0%, #90caf9 100%);
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .container {
+        background-color: white;
+        max-width: 500px;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 70, 150, 0.15);
+        margin-top: 60px;
+        text-align: center;
+    }
+    h2 {
+        color: #0d47a1;
+        font-weight: 700;
+        margin-bottom: 20px;
+        font-size: 1.8rem;
+    }
+    label {
+        font-weight: 600;
+        color: #0d47a1;
+        display: block;
+        margin-top: 10px;
+    }
+    select, input {
+        background-color: #f1f8ff;
+        border: 2px solid #e1f5fe;
+        padding: 10px;
+        border-radius: 10px;
+        outline: none;
+        transition: all 0.3s ease;
+        color: #0d47a1;
+        width: 100%;
+        margin-bottom: 15px;
+    }
+    select:focus, input:focus {
+        background-color: white;
+        border-color: #42a5f5;
+        box-shadow: 0 0 10px rgba(66, 165, 245, 0.2);
+    }
+    .radio-group {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 15px;
+    }
+    button {
+        background: linear-gradient(to right, #1565c0, #42a5f5);
+        border: none;
+        padding: 12px;
+        color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        font-size: 1rem;
+        width: 100%;
+    }
+    .message {
+        margin-top: 15px;
+        font-weight: 600;
+    }
+    img {
+        margin-top: 20px;
+        width: 200px;
+        border-radius: 8px;
+    }
+    .hidden {
+        display: none;
+    }
+    .navbar {
+        background: linear-gradient(to right, #1565c0, #42a5f5);
+    }
+    .navbar-brand {
+        color: white !important;
+        font-weight: 600;
+    }
+    .nav-link {
+        color: white !important;
+        font-weight: 600;
+    }
+    .nav-link:hover {
+        text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <span class="navbar-brand">Intramurals SY 2025-2026</span>
+      <div class="collapse navbar-collapse justify-content-end">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Sign Up</a></li>
+          <li class="nav-item"><a class="nav-link" href="team.html">Team Checker</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Registration Form -->
+  <div class="container">
+    <h2>School Registration</h2>
+
+    <label>Are you done with the registration?</label>
+    <div class="radio-group">
+      <label><input type="radio" name="registration" value="Yes"> Yes</label>
+      <label><input type="radio" name="registration" value="No" checked> No</label>
+    </div>
+
+    <label>Do you have clearance from the clinic?</label>
+    <div class="radio-group">
+      <label><input type="radio" name="clearance" value="Yes"> Yes</label>
+      <label><input type="radio" name="clearance" value="No" checked> No</label>
+    </div>
+
+    <label>Grade Level:</label>
+    <input type="number" id="grade" min="7" max="10">
+
+    <label>Section:</label>
+    <select id="section">
+      <option value="Emerald">Emerald</option>
+      <option value="Ruby">Ruby</option>
+    </select>
+
+    <button onclick="submitForm()">Submit</button>
+
+    <div id="message" class="message"></div>
+    <img id="teamImage" class="hidden" src="" alt="Team Logo">
+  </div>
+
+  <script>
+    function submitForm() {
+      let registration = document.querySelector('input[name="registration"]:checked').value;
+      let clearance = document.querySelector('input[name="clearance"]:checked').value;
+      let grade = parseInt(document.getElementById("grade").value);
+      let section = document.getElementById("section").value;
+      let message = document.getElementById("message");
+      let teamImage = document.getElementById("teamImage");
+
+      if (registration !== "Yes") {
+        message.style.color = "red";
+        message.innerText = "Please register";
+        teamImage.classList.add("hidden");
+        return;
+      }
+      if (clearance !== "Yes") {
+        message.style.color = "red";
+        message.innerText = "Please secure a clinic clearance";
+        teamImage.classList.add("hidden");
+        return;
+      }
+
+      let team = "";
+      let imgSrc = "";
+
+      if (grade === 7) {
+        if (section === "Emerald") { team = "Green Hornets"; imgSrc = "gh1.jpg"; }
+        else if (section === "Ruby") { team = "Yellow Tigers"; imgSrc = "yt.jpg"; }
+      } else if (grade === 8 || grade === 9) {
+        if (section === "Emerald") { team = "Red Bulldogs"; imgSrc = "red.jpg"; }
+        else if (section === "Ruby") { team = "Blue Bears"; imgSrc = "bb.jpg"; }
+      } else if (grade === 10) {
+        if (section === "Emerald") { team = "Green Hornets"; imgSrc = "gh1.jpg"; }
+        else if (section === "Ruby") { team = "Yellow Tigers"; imgSrc = "yt.jpg"; }
+      }
+
+      if (team) {
+        message.style.color = "green";
+        message.innerText = "Welcome to " + team;
+        teamImage.src = imgSrc;
+        teamImage.classList.remove("hidden");
+      } else {
+        message.style.color = "red";
+        message.innerText = "Please input a valid section";
+        teamImage.classList.add("hidden");
+      }
+    }
+  </script>
+</body>
+</html>
